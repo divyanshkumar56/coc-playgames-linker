@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Play Games Link Relay",
+  "version": "1.0.0",
+  "description": "Send Clash of Clans and other game links from Brave to your Google Play Games Chrome tab.",
+  "permissions": ["activeTab", "tabs", "storage", "contextMenus"],
+  "host_permissions": [
+    "http://localhost:8765/*",
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Send link to Play Games"
+  }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    width: 280px;
+    margin: 0;
+    padding: 14px;
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    background: #0f1117;
+    color: #f3f4f6;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ef4444;
+  }
+  .dot.online { background: #22c55e; }
+  button {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid #2c3142;
+    background: #22c55e;
+    color: #07210f;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  button.secondary {
+    background: #1a1d27;
+    color: #f3f4f6;
+    font-weight: 500;
+    margin-bottom: 0;
+  }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  input[type="url"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #2c3142;
+    background: #1a1d27;
+    color: #f3f4f6;
+    font-size: 0.82rem;
+    margin-bottom: 8px;
+  }
+  label.toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.8rem;
+    color: #9ca3af;
+    margin: 10px 0;
+    cursor: pointer;
+  }
+  .status {
+    font-size: 0.78rem;
+    color: #9ca3af;
+    min-height: 16px;
+    margin-top: 8px;
+  }
+  .status.ok { color: #86efac; }
+  .status.err { color: #fca5a5; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title"><span class="dot" id="dot"></span> Play Games Relay</div>
+  </div>
+
+  <button id="sendTabBtn">Send current tab</button>
+
+  <input type="url" id="manualUrl" placeholder="Or paste a link here...">
+  <button id="sendManualBtn" class="secondary">Send pasted link</button>
+
+  <label class="toggle">
+    <input type="checkbox" id="autoIntercept">
+    Auto-send Supercell game links
+  </label>
+
+  <div class="status" id="status">Checking server...</div>
+  <script src="popup.js"></script>
+</body>
+</html>
